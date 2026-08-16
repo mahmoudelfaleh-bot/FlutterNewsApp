@@ -8,43 +8,45 @@ class CategoryCard extends StatelessWidget {
   final CategoryModel category;
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) {
-              return CategoryView(category: category.categoryName!);
-            },
-          ),
-        );
-      },
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Container(
-          height: 100,
-          width: 160,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(20)),
-            image: DecorationImage(
-              image: AssetImage(category.image!),
-              fit: BoxFit.cover,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          splashColor: const Color.fromARGB(255, 225, 159, 59).withOpacity(0.5),
+          highlightColor: const Color.fromARGB(
+            180,
+            249,
+            150,
+            0,
+          ).withOpacity(0.5),
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) {
+                  return CategoryView(category: category.categoryName!);
+                },
+              ),
+            );
+          },
+          child: Ink(
+            height: 50,
+            width: 140,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: const Color(0xFF353638),
             ),
-          ),
-          child: Center(
-            child: Text(
-              category.categoryName!,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.5,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withOpacity(0.8),
-                    offset: Offset(2, 2),
-                    blurRadius: 4,
-                  ),
-                ],
+            child: Center(
+              child: Text(
+                category.categoryName!,
+                style: const TextStyle(
+                  color: Color.fromARGB(255, 202, 201, 201),
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.5,
+                ),
               ),
             ),
           ),

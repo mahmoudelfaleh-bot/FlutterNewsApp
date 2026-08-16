@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_newsapp/widgets/category_listview.dart';
 import 'package:flutter_newsapp/widgets/news_title_listview_builder.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,50 +9,41 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF222325),
+
       appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              "News",
+        backgroundColor: const Color(0xFF222325),
+        toolbarHeight: 80,
 
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withOpacity(0.2),
-                    offset: Offset(3, 3),
-                    blurRadius: 4,
-                  ),
-                ],
+        title: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Daily',
+                style: GoogleFonts.bodoniModa(
+                  fontSize: 40,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
               ),
-            ),
-            Text(
-              "Hub",
-              style: TextStyle(
-                fontSize: 28,
-                color: Color.fromARGB(255, 243, 152, 33),
-                fontWeight: FontWeight.bold,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withOpacity(0.2),
-                    offset: Offset(3, 3),
-                    blurRadius: 4,
-                  ),
-                ],
+              const SizedBox(height: 5),
+              const Text(
+                'Stay informed. stay curious.',
+                style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(child: CategoryListVeiw()),
-          NewTitleListViewBuilder(category: "general"),
-        ],
+      body: Padding(
+        padding: const EdgeInsets.only(top: 20.0),
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(child: CategoryListVeiw()),
+            NewTitleListViewBuilder(category: "general"),
+          ],
+        ),
       ),
     );
   }

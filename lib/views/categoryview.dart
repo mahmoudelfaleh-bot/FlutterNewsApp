@@ -7,26 +7,33 @@ class CategoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF222325),
       appBar: AppBar(
-        backgroundColor: const Color(0xffF5F6FA),
+        backgroundColor: const Color(0xFF222325),
         elevation: 0,
-        centerTitle: false,
 
+        centerTitle: true,
         leading: Padding(
           padding: const EdgeInsets.all(8),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: const Color.fromARGB(255, 89, 90, 91),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(.08),
+                  color: const Color.fromARGB(
+                    255,
+                    141,
+                    134,
+                    134,
+                  ).withOpacity(.08),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
               ],
             ),
             child: IconButton(
+              color: const Color.fromARGB(255, 252, 254, 255),
               icon: const Icon(Icons.arrow_back_ios_new_rounded),
               iconSize: 20,
               onPressed: () => Navigator.pop(context),
@@ -39,7 +46,7 @@ class CategoryView extends StatelessWidget {
           style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: const Color.fromARGB(221, 0, 0, 0),
+            color: const Color.fromARGB(221, 255, 255, 255),
             shadows: [
               Shadow(
                 color: const Color.fromARGB(
@@ -47,7 +54,7 @@ class CategoryView extends StatelessWidget {
                   189,
                   188,
                   188,
-                ).withOpacity(0.8),
+                ).withOpacity(0.3),
                 offset: Offset(2, 2),
                 blurRadius: 2,
               ),

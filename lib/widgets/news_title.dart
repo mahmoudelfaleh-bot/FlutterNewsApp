@@ -28,13 +28,13 @@ class NewsTitle extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 420),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: const Color(0xFF353638),
               borderRadius: BorderRadius.circular(24),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(.30),
-                  blurRadius: 25,
-                  offset: const Offset(0, 10),
+                  color: Colors.black.withOpacity(0.25),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -62,7 +62,7 @@ class NewsTitle extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: const Color.fromARGB(255, 255, 255, 255),
                     ),
                   ),
                 ),
@@ -79,7 +79,8 @@ class NewsTitle extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 16,
-                      color: Color.fromARGB(137, 36, 36, 36),
+                      color: const Color.fromARGB(255, 255, 255, 255),
+                      fontWeight: FontWeight.w300,
                     ),
                   ),
                 ),

@@ -16,7 +16,7 @@ class CategoryListVeiw extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 100,
+      height: 50,
       child: ListView.builder(
         itemCount: categories.length,
         scrollDirection: Axis.horizontal,
